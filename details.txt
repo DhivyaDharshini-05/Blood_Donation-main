@@ -1,0 +1,84 @@
+# LifeLink - Blood Donation Management System
+
+## Project Overview
+LifeLink is a comprehensive web-based platform designed to bridge the gap between blood donors, hospitals, and recipients. The system ensures efficient blood inventory management, streamlines the donation process, and provides a rapid response mechanism for emergency blood requirements.
+
+## Purpose
+The primary objective of LifeLink is to save lives by making the blood donation process more transparent, accessible, and organized. It aims to eliminate the delays in finding donors during emergencies and help blood banks maintain an optimal inventory through automated tracking and scheduling.
+
+## Key Features
+- **Multi-Role Dashboards**: Customized interfaces for Donors, Recipients, Hospitals, and System Administrators.
+- **Blood Inventory Management**: Real-time tracking of blood units, categorized by type, collection date, and expiry.
+- **Request & Broadcast System**: Recipients and Hospitals can create blood requests with urgency levels (Normal, High, Critical). Broadcast requests reach all eligible donors in the area.
+- **Blood Drive Management**: Tools for hospitals and admins to organize, schedule, and promote blood donation camps.
+- **Geospatial Mapping**: Integration with Leaflet maps to visualize blood drives and nearby donor locations.
+- **Secure Authentication**: JWT-based secure login and registration system with role-based access control.
+- **Cloud Document Storage**: Integration with Cloudinary for managing profile pictures and medical certificates.
+- **Report Generation**: Exporting donation histories, inventory summaries, and request statuses into PDF format using jsPDF.
+- **Automated Notifications**: Keep users informed about request updates, upcoming drives, and donation reminders.
+
+## How It Works
+1. **Donors**: Register, specify blood type, and mark availability. They can view donation history and respond to nearby requests or scheduled drives.
+2. **Recipients/Hospitals**: Post reqeusts for blood units. They can track the status of these requests (Pending, Accepted, Completed).
+3. **Admins**: Verify new hospital accounts, monitor blood stock levels, manage user accounts, and oversee the system's overall health.
+4. **Matching**: The system facilitates the matching of donor blood types with recipient needs based on compatibility rules.
+
+## Project Workflow
+1. **Onboarding**: Users sign up and complete their profiles based on their roles.
+2. **Interaction**: 
+   - A Hospital posts a "Critical" blood request.
+   - The system triggers a broadcast notification to all donors of that blood type.
+   - A Donor accepts the request through their dashboard.
+3. **Fulfillment**: 
+   - Once the donation is confirmed, the admin or hospital updates the status.
+   - The blood inventory (BloodStock) is automatically updated.
+4. **Analytics**: Admins generate reports to monitor trends in donation and stock depletion.
+
+## Tech Stack
+- **Frontend**: React.js (Vite), Tailwind CSS, Lucide React (Icons), React Router DOM (Navigation).
+- **Backend**: Node.js, Express.js.
+- **Database**: MongoDB (Mongoose ODM).
+- **Authentication**: JSON Web Token (JWT) & bcryptjs.
+- **File Management**: Multer (Upload handling) & Cloudinary (Cloud storage).
+- **Mapping Services**: Leaflet.js & React Leaflet.
+- **Notifications**: React Hot Toast & Nodemailer (Email services).
+- **Reporting**: jsPDF & jsPDF-AutoTable.
+
+## Development Tools
+- **Environment**: Node.js & npm.
+- **IDE**: Visual Studio Code.
+- **API Testing**: Postman.
+- **Version Control**: Git & GitHub.
+- **Database Management**: MongoDB Atlas / MongoDB Compass.
+
+## Project Structure
+```text
+Blood_Donation-main/
+├── client/                 # React Frontend (Vite)
+│   ├── public/             # Static assets
+│   └── src/
+│       ├── components/     # Reusable UI components
+│       ├── contexts/       # Auth and Global State
+│       ├── hooks/          # Custom React hooks
+│       ├── pages/          # Dashboard and Auth views
+│       ├── services/       # API interaction logic (Axios)
+│       └── utils/          # Helper functions and constants
+├── server/                 # Express Backend
+│   ├── config/             # Database and Cloudinary config
+│   ├── controllers/        # Business logic for API endpoints
+│   ├── middleware/         # Auth, Role, and File upload middlewares
+│   ├── models/             # Mongoose Schemas (User, BloodStock, etc.)
+│   ├── routes/             # API Route definitions
+│   ├── utils/              # Backend utility functions
+│   └── server.js           # Server entry point
+└── root files              # deployment, scripts, and package files
+```
+
+## Database Schema Highlights
+- **User**: Stores credentials, role, contact info, and profile details (donor availability, hospital credentials).
+- **BloodStock**: Tracks the total quantity of each blood type available in the centralized bank.
+- **BloodUnit**: Detailed records for every unit (UnitID, Type, Collection/Expiry Dates, Status).
+- **DonationRequest**: Stores blood requirements, requester details, urgency, status, and location coordinates.
+- **BloodDrive**: Manages upcoming events with title, date, time, location, and organizer info.
+- **Notification**: Stores alerts for users regarding requests or system updates.
+- **SupportMessage**: Captures user inquiries and support tickets.
